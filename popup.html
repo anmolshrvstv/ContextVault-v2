@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <title>AI Chat Extractor</title>
+    <link href="styles.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>Context Vault</h1>
+        <h3>(AI Chat Extractor)</h3>
+      </div>
+
+      <div id="status" class="status">
+        <div class="platform-name">Detecting platform...</div>
+      </div>
+
+      <!-- API Key Setup -->
+      <div id="apiSetup" class="api-setup" style="display: none">
+        <div class="api-header">
+          <span class="api-icon">🔑</span>
+          <span>One-time API Setup</span>
+        </div>
+        <p class="api-message">
+          Enter your Gemini API key for AI summarization
+        </p>
+        <div class="api-input-group">
+          <input
+            type="password"
+            id="apiKeyInput"
+            placeholder="Paste API key here"
+          />
+          <button id="saveApiKeyBtn" class="btn-small">Save</button>
+        </div>
+        <div id="apiSetupStatus" class="api-status"></div>
+        <div class="api-help">
+          <a href="https://aistudio.google.com/app/apikey" target="_blank"
+            >Get free API key →</a
+          >
+        </div>
+      </div>
+
+      <!-- API Key Saved -->
+      <div id="apiSaved" class="api-saved" style="display: none">
+        <span class="api-saved-icon">✓</span>
+        <span class="api-saved-text">API key configured</span>
+        <button id="changeApiKeyBtn" class="btn-link">Change</button>
+      </div>
+
+      <!-- Options -->
+      <div class="options-section">
+        <div class="option-item">
+          <label class="checkbox-label">
+            <input type="checkbox" id="includeTimestamps" />
+            <span class="checkbox-text">Include timestamps</span>
+          </label>
+        </div>
+        <div class="option-item">
+          <label class="checkbox-label">
+            <input type="checkbox" id="compactMode" checked />
+            <span class="checkbox-text">Compact mode (smaller file)</span>
+          </label>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="actions">
+        <button id="extractBtn" disabled class="btn btn-primary">
+          <span class="btn-icon"><i class="fa-solid fa-comment"></i></span>
+          <span class="btn-label">Extract Chat</span>
+        </button>
+
+        <button id="summarizeBtn" disabled class="btn btn-secondary">
+          <span class="btn-icon"><i class="fa-solid fa-table-list"></i></span>
+          <span class="btn-label">Generate Context</span>
+        </button>
+
+        <button id="generatePromptBtn" disabled class="btn btn-secondary">
+          <span class="btn-icon"><i class="fa-solid fa-pen"></i></span>
+          <span class="btn-label">Create Prompt</span>
+        </button>
+      </div>
+
+      <!-- Stats -->
+      <div id="stats" class="stats">
+        <div class="stats-row">
+          <span class="stats-label">Messages:</span>
+          <span class="stats-value" id="messageCount">0</span>
+        </div>
+        <div class="stats-row">
+          <span class="stats-label">Original size:</span>
+          <span class="stats-value" id="fileSize">0 KB</span>
+        </div>
+        <div id="summaryStats" style="display: none">
+          <div class="stats-row">
+            <span class="stats-label">Summary size:</span>
+            <span class="stats-value" id="summarySize">0 KB</span>
+          </div>
+          <div class="stats-row">
+            <span class="stats-label">Compression:</span>
+            <span class="stats-value stats-highlight" id="compressionRatio"
+              >0%</span
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- Info -->
+      <div class="info">
+        <div class="info-item">✓ Preserves markdown formatting</div>
+        <div class="info-item">✓ Tables, code blocks, lists</div>
+        <div class="info-item">✓ Removes emojis automatically</div>
+      </div>
+
+      <div class="footer">Made for ChatGPT conversation portability</div>
+    </div>
+
+    <script src="summarizer.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
