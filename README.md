@@ -288,5 +288,6 @@ Contributions welcome for:
 
 ---
 
+**Special thanks to Abdul & Suryansh, the people who turned my vision into a Reality <3 **
 **Version**: 2.0
 **Last Updated**: April 2026
